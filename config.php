@@ -1,12 +1,5 @@
 <?php
-/*
- * config.php
- * ----------------------------------------------------------
- * Eta database er sathe connect korar file.
- * Onno shob PHP file ekhane require kore, tai shudhu ekhanei
- * password / port change korlei hobe.
- * ----------------------------------------------------------
- */
+
 
 // ====== 1. Database er tothyo (ekhane apnar password likhun) ======
 $host     = "localhost";

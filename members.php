@@ -1,13 +1,8 @@
 <?php
-/*
- * members.php  -  CRUD (Create, Read, Update, Delete)
- * ------------------------------------------------------
- * member table er shob kaj ekhane hoy.
- * ? chinho (placeholder) prepared statement er jonno, eta SQL injection theke bachay.
- */
+
 require "config.php";
 
-// ---------- 1. CREATE : "Save" chaple notun member add hoy ----------
+// ---------- 1. CREATE : 
 if (isset($_POST['add'])) {
     $stmt = $pdo->prepare("INSERT INTO member (name, phone, address, role) VALUES (?, ?, ?, ?)");
     $stmt->execute([$_POST['name'], $_POST['phone'], $_POST['address'], $_POST['role']]);
@@ -15,7 +10,7 @@ if (isset($_POST['add'])) {
     exit;
 }
 
-// ---------- 3. UPDATE : Edit kore "Save" chaple purono member bodle jay ----------
+// ---------- 3. UPDATE : 
 if (isset($_POST['update'])) {
     $stmt = $pdo->prepare("UPDATE member SET name = ?, phone = ?, address = ?, role = ? WHERE member_id = ?");
     $stmt->execute([$_POST['name'], $_POST['phone'], $_POST['address'], $_POST['role'], $_POST['member_id']]);
@@ -23,7 +18,7 @@ if (isset($_POST['update'])) {
     exit;
 }
 
-// ---------- 4. DELETE : "Delete" chaple member muche jay ----------
+// ---------- 4. DELETE : 
 if (isset($_POST['delete'])) {
     try {
         $stmt = $pdo->prepare("DELETE FROM member WHERE member_id = ?");
@@ -36,7 +31,7 @@ if (isset($_POST['delete'])) {
     exit;
 }
 
-// ---------- 2. READ : shob member database theke ana ----------
+// ---------- 2. READ : 
 $members = $pdo->query("SELECT * FROM member ORDER BY member_id")->fetchAll();
 
 // Edit button chaple (members.php?edit=3) oi member er tothyo form e boshbe

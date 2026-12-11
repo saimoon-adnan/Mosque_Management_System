@@ -1,14 +1,8 @@
 <?php
-/*
- * donations.php  -  JOIN concept
- * ------------------------------------------------------
- * donation table e shudhu member_id ar event_id (number) thake.
- * Naam ar phone number dekhanor jonno JOIN diye member ar event table er sathe milano hoy.
- * Ekhane: add kora, JOIN diye dekha, ar delete kora jay.
- */
+
 require "config.php";
 
-// ---------- ADD : notun donation ----------
+// ---------- ADD : 
 if (isset($_POST['add'])) {
     try {
         $stmt = $pdo->prepare("INSERT INTO donation (member_id, event_id, amount, donation_date) VALUES (?, ?, ?, ?)");
@@ -20,7 +14,7 @@ if (isset($_POST['add'])) {
     exit;
 }
 
-// ---------- DELETE ----------
+// ---------- DELETE 
 if (isset($_POST['delete'])) {
     $stmt = $pdo->prepare("DELETE FROM donation WHERE donation_id = ?");
     $stmt->execute([$_POST['donation_id']]);
