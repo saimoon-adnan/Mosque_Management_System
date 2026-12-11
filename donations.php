@@ -43,21 +43,21 @@ require "header.php";
 <form method="post" class="form">
   <h3>Add new donation</h3>
 
-  <label>Member (kon member dilo)</label>
+  <label>Member </label>
   <select name="member_id" required>
     <?php foreach ($members as $m): ?>
       <option value="<?= e($m['member_id']) ?>"><?= e($m['name']) ?></option>
     <?php endforeach; ?>
   </select>
 
-  <label>Event (kon event er jonno)</label>
+  <label>Event </label>
   <select name="event_id" required>
     <?php foreach ($events as $ev): ?>
       <option value="<?= e($ev['event_id']) ?>"><?= e($ev['event_name']) ?> (<?= e($ev['event_date']) ?>)</option>
     <?php endforeach; ?>
   </select>
 
-  <label>Amount (Tk)</label>
+  <label>Amount </label>
   <input type="number" name="amount" min="1" step="0.01" required>
 
   <label>Date</label>
@@ -89,7 +89,6 @@ require "header.php";
 </table>
 
 <!-- Ei table ta je JOIN query diye toiri hoyeche seta dekhano holo -->
-<h3>JOIN query</h3>
-<pre><?= e($sql) ?></pre>
+
 
 <?php require "footer.php"; ?>

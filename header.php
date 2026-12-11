@@ -63,13 +63,13 @@
     <h1>Masjid Management System</h1>
   </div>
 
-   <div class="nav">
+ 
+<div class="nav">
     <a href="members.php">Members</a>
-    <?php /* ekhon shudhu Members dekhabo. Pore lagle niche duto line ager moto kore dio:
     <a href="events.php">Events</a>
     <a href="donations.php">Donations</a>
-    */ ?>
-  </div>
+</div>
+
   <div class="container">
 
     <?php
