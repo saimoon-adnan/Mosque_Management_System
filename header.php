@@ -1,8 +1,5 @@
 <?php
-/*
- * header.php
- * Protita page er upor ongsho: design (CSS), menu ar message.
- */
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -14,7 +11,7 @@
   <style>
     body { font-family: Arial, sans-serif; background: #eaf2fc; color: #14263f; margin: 0; }
 
-    /* Upore header. Background pic alada file: images/pic4.jpg */
+    
     .header {
       background: #0f3a75 url("images/pic4.jpg") center / cover no-repeat;
       color: white;
@@ -53,7 +50,7 @@
     .del { background: white; color: #a3281f; border: 1px solid #e3b3af; padding: 3px 10px; margin: 0; }
     .edit { color: #1d6fd6; margin-right: 10px; }
 
-    /* JOIN query dekhanor box */
+   
     pre { background: #14263f; color: #d6e8ff; padding: 12px; border-radius: 6px; overflow-x: auto; }
   </style>
 </head>
@@ -73,7 +70,7 @@
   <div class="container">
 
     <?php
-    // Kaj sesh hole URL e ?msg=... ba ?err=... thake, seta ekhane dekhay
+    
     if (isset($_GET['msg'])) echo '<div class="msg ok">'  . e($_GET['msg']) . '</div>';
     if (isset($_GET['err'])) echo '<div class="msg err">' . e($_GET['err']) . '</div>';
     ?>

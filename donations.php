@@ -2,7 +2,7 @@
 
 require "config.php";
 
-// ---------- ADD : 
+// ADD 
 if (isset($_POST['add'])) {
     try {
         $stmt = $pdo->prepare("INSERT INTO donation (member_id, event_id, amount, donation_date) VALUES (?, ?, ?, ?)");
@@ -14,7 +14,7 @@ if (isset($_POST['add'])) {
     exit;
 }
 
-// ---------- DELETE 
+// DELETE 
 if (isset($_POST['delete'])) {
     $stmt = $pdo->prepare("DELETE FROM donation WHERE donation_id = ?");
     $stmt->execute([$_POST['donation_id']]);
@@ -22,8 +22,8 @@ if (isset($_POST['delete'])) {
     exit;
 }
 
-// ---------- READ with JOIN ----------
-// donation + member + event, tinta table ek sathe milano
+// READ with JOIN 
+
 $sql = "SELECT d.donation_id, m.name AS member_name, m.phone AS member_phone, e.event_name, d.amount, d.donation_date
 FROM donation d
 JOIN member m ON d.member_id = m.member_id
@@ -31,7 +31,7 @@ JOIN event  e ON d.event_id  = e.event_id
 ORDER BY d.donation_id";
 $donations = $pdo->query($sql)->fetchAll();
 
-// Form er drop-down er jonno member ar event list
+
 $members = $pdo->query("SELECT member_id, name FROM member ORDER BY name")->fetchAll();
 $events  = $pdo->query("SELECT event_id, event_name, event_date FROM event ORDER BY event_date")->fetchAll();
 
@@ -66,7 +66,7 @@ require "header.php";
   <button type="submit" name="add">Save</button>
 </form>
 
-<!-- JOIN diye ana data -->
+
 <table>
   <tr><th>ID</th><th>Member</th><th>Phone</th><th>Event</th><th>Amount (Tk)</th><th>Date</th><th>Action</th></tr>
 
@@ -88,7 +88,7 @@ require "header.php";
   <?php endforeach; ?>
 </table>
 
-<!-- Ei table ta je JOIN query diye toiri hoyeche seta dekhano holo -->
+
 
 
 <?php require "footer.php"; ?>

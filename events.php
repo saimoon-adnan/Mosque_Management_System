@@ -1,12 +1,8 @@
 <?php
-/*
- * events.php  -  CRUD (Create, Read, Update, Delete)
- * ------------------------------------------------------
- * event table er shob kaj ekhane hoy. members.php er ekoi pattern.
- */
+
 require "config.php";
 
-// ---------- 1. CREATE ----------
+// CREATE 
 if (isset($_POST['add'])) {
     $stmt = $pdo->prepare("INSERT INTO event (event_name, event_date, location) VALUES (?, ?, ?)");
     $stmt->execute([$_POST['event_name'], $_POST['event_date'], $_POST['location']]);
@@ -14,7 +10,7 @@ if (isset($_POST['add'])) {
     exit;
 }
 
-// ---------- 3. UPDATE ----------
+// UPDATE 
 if (isset($_POST['update'])) {
     $stmt = $pdo->prepare("UPDATE event SET event_name = ?, event_date = ?, location = ? WHERE event_id = ?");
     $stmt->execute([$_POST['event_name'], $_POST['event_date'], $_POST['location'], $_POST['event_id']]);
@@ -22,20 +18,20 @@ if (isset($_POST['update'])) {
     exit;
 }
 
-// ---------- 4. DELETE ----------
+// DELETE 
 if (isset($_POST['delete'])) {
     try {
         $stmt = $pdo->prepare("DELETE FROM event WHERE event_id = ?");
         $stmt->execute([$_POST['event_id']]);
         header("Location: events.php?msg=" . urlencode("Event delete hoyeche."));
     } catch (PDOException $ex) {
-        // event er donation thakle database delete korte dey na (foreign key)
+        
         header("Location: events.php?err=" . urlencode("Eta delete kora jabe na, karon ei event er donation ache."));
     }
     exit;
 }
 
-// ---------- 2. READ ----------
+//  READ 
 $events = $pdo->query("SELECT * FROM event ORDER BY event_id")->fetchAll();
 
 // Edit mode

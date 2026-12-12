@@ -2,7 +2,7 @@
 
 require "config.php";
 
-// ---------- 1. CREATE : 
+//  CREATE  
 if (isset($_POST['add'])) {
     $stmt = $pdo->prepare("INSERT INTO member (name, phone, address, role) VALUES (?, ?, ?, ?)");
     $stmt->execute([$_POST['name'], $_POST['phone'], $_POST['address'], $_POST['role']]);
@@ -10,7 +10,7 @@ if (isset($_POST['add'])) {
     exit;
 }
 
-// ---------- 3. UPDATE : 
+// UPDATE 
 if (isset($_POST['update'])) {
     $stmt = $pdo->prepare("UPDATE member SET name = ?, phone = ?, address = ?, role = ? WHERE member_id = ?");
     $stmt->execute([$_POST['name'], $_POST['phone'], $_POST['address'], $_POST['role'], $_POST['member_id']]);
@@ -18,23 +18,23 @@ if (isset($_POST['update'])) {
     exit;
 }
 
-// ---------- 4. DELETE : 
+// DELETE 
 if (isset($_POST['delete'])) {
     try {
         $stmt = $pdo->prepare("DELETE FROM member WHERE member_id = ?");
         $stmt->execute([$_POST['member_id']]);
         header("Location: members.php?msg=" . urlencode("Member delete hoyeche."));
     } catch (PDOException $ex) {
-        // member er donation thakle database delete korte dey na (foreign key)
+        
         header("Location: members.php?err=" . urlencode("Eta delete kora jabe na, karon ei member er donation ache."));
     }
     exit;
 }
 
-// ---------- 2. READ : 
+// READ 
 $members = $pdo->query("SELECT * FROM member ORDER BY member_id")->fetchAll();
 
-// Edit button chaple (members.php?edit=3) oi member er tothyo form e boshbe
+
 $edit = null;
 if (isset($_GET['edit'])) {
     $stmt = $pdo->prepare("SELECT * FROM member WHERE member_id = ?");
@@ -49,7 +49,7 @@ require "header.php";
 
 <h2>Members</h2>
 
-<!-- Add / Edit form: $edit thakle "Edit", na thakle "Add" -->
+
 <form method="post" class="form">
   <h3><?= $edit ? "Edit member" : "Add new member" ?></h3>
 
@@ -77,7 +77,7 @@ require "header.php";
   <?php if ($edit): ?><a class="cancel" href="members.php">Cancel</a><?php endif; ?>
 </form>
 
-<!-- Member er table -->
+
 <table>
   <tr><th>ID</th><th>Name</th><th>Phone</th><th>Address</th><th>Role</th><th>Action</th></tr>
 
