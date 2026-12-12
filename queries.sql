@@ -1,5 +1,3 @@
--- ============================================================
-
 
 -- 1. JOIN: kon member koto donation dilo
 SELECT m.name, d.amount, d.purpose, d.donation_date
@@ -19,15 +17,6 @@ FROM donation
 GROUP BY month
 ORDER BY month;
 
--- 4. Overall balance (donation - expense)
-SELECT
-    (SELECT COALESCE(SUM(amount), 0) FROM donation) AS total_donation,
-    (SELECT COALESCE(SUM(amount), 0) FROM expense)  AS total_expense,
-    (SELECT COALESCE(SUM(amount), 0) FROM donation)
-  - (SELECT COALESCE(SUM(amount), 0) FROM expense)  AS balance;
-
--- 5. VIEW: event-wise donation, expense ar net
-SELECT * FROM event_summary;
 
 -- 6. Kon member kon event organize korse (LEFT JOIN)
 SELECT e.event_name, e.event_date, m.name AS organizer
